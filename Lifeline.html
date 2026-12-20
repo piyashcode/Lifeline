@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Lifeline</title>
+<meta name="claude:search" content="Bengali health habit tracker and notepad with daily, weekly and monthly checklists, progress ring, editable notes and CSV export. Dark and light iOS-style frosted glass design. Similar to a habit tracker or wellness planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg1:#e9f3ff;--bg2:#f4ecff;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--line:rgba(255,255,255,.7);--tx:#14161a;--mu:#5d6572;--acc:#30c25b;--blue:#0a84ff;--amb:#ff9f0a;--red:#ff453a;--sh:0 8px 30px rgba(20,40,80,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0b1410;--bg2:#10162a;--glass:rgba(40,44,52,.5);--glass2:rgba(60,64,74,.65);--line:rgba(255,255,255,.12);--tx:#f2f4f7;--mu:#9aa3b0;--sh:0 8px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg1:#0b1410;--bg2:#10162a;--glass:rgba(40,44,52,.5);--glass2:rgba(60,64,74,.65);--line:rgba(255,255,255,.12);--tx:#f2f4f7;--mu:#9aa3b0;--sh:0 8px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Hind Siliguri",-apple-system,"SF Pro Text",system-ui,sans-serif;color:var(--tx);background:var(--bg1);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 400px at 10% 0%,rgba(48,194,91,.35),transparent 70%),radial-gradient(500px 450px at 100% 30%,rgba(10,132,255,.3),transparent 70%),radial-gradient(500px 400px at 20% 100%,rgba(255,159,10,.25),transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2))}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 120px}
+.glass{background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh)}
+header{display:flex;align-items:center;gap:12px;margin:6px 2px 16px}
+.logo{width:46px;height:46px;border-radius:14px;flex:none;box-shadow:var(--sh)}
+h1{font-size:24px;margin:0;line-height:1.2;font-weight:700}
+.sub{font-size:13px;color:var(--mu)}
+.grow{flex:1}
+.ib{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--tx);height:40px;padding:0 14px;border-radius:20px;font:600 14px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px}
+.seg{display:flex;padding:4px;gap:2px;margin-bottom:14px;border-radius:16px}
+.seg button{flex:1;border:0;background:none;color:var(--mu);font:600 14px "Hind Siliguri",sans-serif;padding:9px 2px;border-radius:12px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--glass2);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hero{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:14px}
+.ring{width:76px;height:76px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px}
+.hero h2{margin:0;font-size:18px}
+.hero p{margin:2px 0 0;color:var(--mu);font-size:13px}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:10px}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--mu);background:none;flex:none;cursor:pointer;display:grid;place-items:center;transition:.2s;padding:0}
+.chk svg{width:16px;height:16px;opacity:0;stroke:#fff}
+.item.done .chk{background:var(--c);border-color:var(--c)}
+.item.done .chk svg{opacity:1}
+.item.done .t{text-decoration:line-through;opacity:.55}
+.body{flex:1;min-width:0;cursor:pointer}
+.t{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.d{font-size:13px;color:var(--mu);overflow-wrap:anywhere}
+.mini{border:0;background:none;color:var(--mu);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font:600 12px "Hind Siliguri",sans-serif}
+.mini svg{width:18px;height:18px}
+.mini.del.arm{background:var(--red);color:#fff;width:auto;padding:0 10px;border-radius:17px}
+.empty{text-align:center;color:var(--mu);padding:36px 10px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:5;border:0;color:#fff;background:linear-gradient(135deg,#34d36a,#0a84ff);height:54px;padding:0 26px;border-radius:27px;font:700 16px "Hind Siliguri",sans-serif;box-shadow:0 10px 30px rgba(10,132,255,.4);cursor:pointer;display:flex;align-items:center;gap:8px}
+.note{padding:14px;margin-bottom:10px;cursor:pointer}
+.note .t{margin-bottom:2px}
+.note .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.scrim.show{display:flex}
+.sheet{width:100%;max-width:560px;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:var(--glass2);animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:0 0 12px;font-size:18px}
+input,textarea,select{width:100%;font:500 16px "Hind Siliguri",sans-serif;color:var(--tx);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;outline:none}
+textarea{min-height:180px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--blue)}
+.row{display:flex;gap:10px}
+.btn{flex:1;border:0;border-radius:14px;padding:13px;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;background:var(--glass);color:var(--tx);border:1px solid var(--line)}
+.btn.p{background:var(--blue);color:#fff;border-color:transparent}
+.btn.r{color:var(--red)}
+.hint{font-size:12px;color:var(--mu);margin:-4px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 48 48" aria-label="লোগো"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d36a"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#g)"/><path d="M12 25h6l3-7 5 13 3-6h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 10c-5 0-9 3-9 8 5 0 9-3 9-8z" fill="#fff" opacity=".9"/></svg>
+    <div class="grow"><h1>Lifeline</h1><div class="sub" id="today"></div></div>
+    <button class="ib" id="csv">⬇ CSV</button>
+  </header>
+  <div class="seg glass" id="seg"></div>
+  <div id="main"></div>
+</div>
+<button class="fab" id="fab">＋ <span id="fabl">যোগ করো</span></button>
+<div class="scrim" id="scrim"><div class="sheet glass" id="sheet"></div></div>
+
+<script>
+(function(){
+var KEY="sastho-tracker-v1"; /* same key keeps saved data */
+var TABS=[["d","প্রতিদিন","#30c25b"],["w","সাপ্তাহিক","#0a84ff"],["m","মাসিক","#ff9f0a"],["n","নোট","#bf5af2"]];
+var SEED=[
+["d","ঘুম","৭-৮ ঘণ্টা, একই সময়ে ঘুম ও ওঠা"],["d","পানি","দিনে ২-৩ লিটার"],["d","হাঁটা / ব্যায়াম","কমপক্ষে ৩০ মিনিট"],["d","স্ক্রিন টাইম","ঘুমের ১ ঘণ্টা আগে ফোন বন্ধ"],["d","খাবার","বেশি: শাকসবজি, ডাল, মাছ, ডিম, মুরগি। কম: ভাত/রুটি, চিনি, ফাস্ট ফুড, কোল্ড ড্রিংকস"],
+["w","ব্যায়াম","৪-৫ দিন"],["w","বিশ্রাম","১-২ দিন"],["w","নিজের জন্য একদিন","বন্ধু, ঘোরাঘুরি, শখ"],
+["m","একবার চেক করো","ওজন, এনার্জি, ঘুম আর মেজাজ"],["m","প্রয়োজনে ডাক্তার","সাধারণ চেকআপ"]];
+var S;
+function uid(){return Math.random().toString(36).slice(2,9)}
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}
+  S={tab:"d",items:SEED.map(function(s){return{id:uid(),type:s[0],title:s[1],detail:s[2],done:{}}}),notes:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var bn="০১২৩৪৫৬৭৮৯";
+function B(n){return String(n).replace(/\d/g,function(d){return bn[d]})}
+function p2(n){return n<10?"0"+n:""+n}
+function keyFor(t,dt){dt=dt||new Date();
+  if(t==="d")return dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate());
+  if(t==="m")return dt.getFullYear()+"-"+p2(dt.getMonth()+1);
+  var x=new Date(dt);var g=(x.getDay()+6)%7;x.setDate(x.getDate()-g);return "W"+keyFor("d",x)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var CHK='<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+var PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+var TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+var $=function(i){return document.getElementById(i)};
+function color(t){return TABS.filter(function(x){return x[0]===t})[0][2]}
+function render(){
+  var d=new Date();
+  $("today").textContent=d.toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"});
+  $("seg").innerHTML=TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("");
+  $("fabl").textContent=S.tab==="n"?"নতুন নোট":"যোগ করো";
+  var m=$("main");
+  if(S.tab==="n"){
+    m.innerHTML=S.notes.length?S.notes.map(function(n){return'<div class="note glass" data-n="'+n.id+'"><div class="t">'+esc(n.title||"শিরোনামহীন")+'</div><div class="d">'+esc(n.body||"")+'</div></div>'}).join(""):'<div class="empty">কোনো নোট নেই। নিচে ＋ চাপো।</div>';
+    return}
+  var k=keyFor(S.tab),its=S.items.filter(function(i){return i.type===S.tab});
+  var dn=its.filter(function(i){return i.done[k]}).length,pc=its.length?dn/its.length:0,c=color(S.tab);
+  var R=32,C=2*Math.PI*R;
+  var lbl={d:"আজকের অগ্রগতি",w:"এই সপ্তাহের অগ্রগতি",m:"এই মাসের অগ্রগতি"}[S.tab];
+  var h='<div class="hero glass"><div class="ring"><svg width="76" height="76"><circle cx="38" cy="38" r="'+R+'" stroke="rgba(128,128,128,.25)" stroke-width="8" fill="none"/><circle cx="38" cy="38" r="'+R+'" stroke="'+c+'" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pc))+'" style="transition:.4s"/></svg><b>'+B(Math.round(pc*100))+'%</b></div><div><h2>'+lbl+'</h2><p>'+B(dn)+' / '+B(its.length)+' সম্পন্ন'+(its.length&&dn===its.length?' 🎉':'')+'</p></div></div>';
+  h+=its.length?its.map(function(i){var on=i.done[k];
+    return'<div class="item glass'+(on?" done":"")+'" style="--c:'+c+'" data-id="'+i.id+'"><button class="chk" data-a="tg" aria-label="সম্পন্ন">'+CHK+'</button><div class="body" data-a="ed"><div class="t">'+esc(i.title)+'</div>'+(i.detail?'<div class="d">'+esc(i.detail)+'</div>':'')+'</div><button class="mini" data-a="ed" aria-label="এডিট">'+PEN+'</button><button class="mini del" data-a="dl" aria-label="মুছো">'+TRASH+'</button></div>'}).join(""):'<div class="empty">কিছু নেই। নিচে ＋ চাপো।</div>';
+  m.innerHTML=h}
+function sheet(h){$("sheet").innerHTML=h;$("scrim").classList.add("show")}
+function closeSheet(){$("scrim").classList.remove("show");$("sheet").innerHTML="";render()}
+function itemForm(id){var it=id&&S.items.filter(function(i){return i.id===id})[0];
+  var ty=it?it.type:S.tab;
+  sheet('<h3>'+(it?"এডিট করো":"নতুন অভ্যাস")+'</h3><input id="f1" placeholder="নাম (যেমন: পানি)" value="'+esc(it?it.title:"")+'"><input id="f2" placeholder="বিবরণ (ঐচ্ছিক)" value="'+esc(it?it.detail:"")+'"><select id="f3"><option value="d">প্রতিদিন</option><option value="w">সাপ্তাহিক</option><option value="m">মাসিক</option></select><div class="row"><button class="btn" id="cx">বাতিল</button><button class="btn p" id="ok">সেভ</button></div>');
+  $("f3").value=ty;$("cx").onclick=closeSheet;
+  $("ok").onclick=function(){var t=$("f1").value.trim();if(!t){$("f1").focus();return}
+    if(it){it.title=t;it.detail=$("f2").value.trim();it.type=$("f3").value}
+    else S.items.push({id:uid(),type:$("f3").value,title:t,detail:$("f2").value.trim(),done:{}});
+    S.tab=$("f3").value;save();closeSheet()};
+  setTimeout(function(){$("f1").focus()},50)}
+function noteForm(id){var n=id&&S.notes.filter(function(x){return x.id===id})[0];
+  if(!n){n={id:uid(),title:"",body:""};S.notes.unshift(n);save()}
+  sheet('<h3>নোট</h3><input id="n1" placeholder="শিরোনাম" value="'+esc(n.title)+'"><textarea id="n2" placeholder="এখানে লেখো...">'+esc(n.body)+'</textarea><div class="hint">নিজে থেকেই সেভ হয়</div><div class="row"><button class="btn r" id="nd">মুছো</button><button class="btn p" id="ok">হয়েছে</button></div>');
+  var up=function(){n.title=$("n1").value;n.body=$("n2").value;save()};
+  $("n1").oninput=up;$("n2").oninput=up;
+  $("ok").onclick=function(){if(!n.title.trim()&&!n.body.trim())S.notes=S.notes.filter(function(x){return x!==n});save();closeSheet()};
+  $("nd").onclick=function(){if($("nd").dataset.arm){S.notes=S.notes.filter(function(x){return x!==n});save();closeSheet()}else{$("nd").dataset.arm=1;$("nd").textContent="নিশ্চিত? আবার চাপো"}}}
+function csvEsc(v){v=String(v==null?"":v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function buildCsv(){
+  var nm={d:"প্রতিদিন",w:"সাপ্তাহিক",m:"মাসিক"};
+  var rows=[["ধরন","শিরোনাম","বিবরণ","বর্তমান সময়কাল","অবস্থা","মোট সম্পন্ন"]];
+  S.items.forEach(function(i){var k=keyFor(i.type);rows.push([nm[i.type],i.title,i.detail,k.replace("W",""),i.done[k]?"সম্পন্ন":"বাকি",Object.keys(i.done).filter(function(x){return i.done[x]}).length])});
+  S.notes.forEach(function(n){rows.push(["নোট",n.title,n.body,"","",""])});
+  return"\ufeff"+rows.map(function(r){return r.map(csvEsc).join(",")}).join("\r\n")}
+async function exportCsv(){var csv=buildCsv();var dl=null;
+  try{dl=await claude.use("downloads")}catch(e){}
+  if(dl){try{await dl.save({filename:"lifeline.csv",data:csv});return}catch(e){}}
+  sheet('<h3>CSV ডেটা</h3><textarea id="cv" readonly style="font-size:12px;font-family:monospace"></textarea><div class="row"><button class="btn" id="cx">বন্ধ</button><button class="btn p" id="cp">কপি করো</button></div>');
+  $("cv").value=csv;$("cx").onclick=closeSheet;
+  $("cp").onclick=function(){$("cv").select();try{navigator.clipboard.writeText(csv)}catch(e){document.execCommand("copy")}$("cp").textContent="কপি হয়েছে ✓"}}
+var armT;
+document.addEventListener("click",function(e){
+  var s=e.target.closest("#seg button");if(s){S.tab=s.dataset.t;save();render();return}
+  if(e.target.closest("#fab")){S.tab==="n"?noteForm():itemForm();return}
+  if(e.target.closest("#csv")){exportCsv();return}
+  if(e.target===$("scrim")){closeSheet();return}
+  var n=e.target.closest("[data-n]");if(n){noteForm(n.dataset.n);return}
+  var a=e.target.closest("[data-a]");if(!a)return;
+  var row=a.closest("[data-id]"),id=row.dataset.id,it=S.items.filter(function(i){return i.id===id})[0];
+  if(a.dataset.a==="tg"){var k=keyFor(it.type);if(it.done[k])delete it.done[k];else it.done[k]=true;save();render()}
+  else if(a.dataset.a==="ed")itemForm(id);
+  else if(a.dataset.a==="dl"){
+    if(a.classList.contains("arm")){S.items=S.items.filter(function(i){return i.id!==id});save();render()}
+    else{document.querySelectorAll(".del.arm").forEach(function(x){x.classList.remove("arm");x.innerHTML=TRASH});a.classList.add("arm");a.textContent="মুছবে?";clearTimeout(armT);armT=setTimeout(function(){a.classList.remove("arm");a.innerHTML=TRASH},3000)}}
+});
+load();render();
+})();
+</script>
+</body>
+</html>
