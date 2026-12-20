@@ -1,0 +1,21 @@
+{
+  "id": "./Lifeline.html",
+  "name": "Lifeline — স্বাস্থ্য অভ্যাস",
+  "short_name": "Lifeline",
+  "description": "আপনার প্রতিদিনের স্বাস্থ্য অভ্যাস ও নোটের সঙ্গী।",
+  "lang": "bn",
+  "start_url": "./Lifeline.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9f3ff",
+  "theme_color": "#30c25b",
+  "icons": [
+    {
+      "src": "./icons/lifeline.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

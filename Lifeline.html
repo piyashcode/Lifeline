@@ -5,6 +5,11 @@
 <title>Lifeline</title>
 <meta name="claude:search" content="Bengali health habit tracker and notepad with daily, weekly and monthly checklists, progress ring, editable notes and CSV export. Dark and light iOS-style frosted glass design. Similar to a habit tracker or wellness planner.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#30c25b">
+<meta name="description" content="Lifeline — আপনার প্রতিদিনের স্বাস্থ্য অভ্যাস ও নোটের সঙ্গী।">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/lifeline.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/lifeline.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg1:#e9f3ff;--bg2:#f4ecff;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--line:rgba(255,255,255,.7);--tx:#14161a;--mu:#5d6572;--acc:#30c25b;--blue:#0a84ff;--amb:#ff9f0a;--red:#ff453a;--sh:0 8px 30px rgba(20,40,80,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -22,6 +27,8 @@ h1{font-size:24px;margin:0;line-height:1.2;font-weight:700}
 .sub{font-size:13px;color:var(--mu)}
 .grow{flex:1}
 .ib{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--tx);height:40px;padding:0 14px;border-radius:20px;font:600 14px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px}
+.install{display:none}
+.install.show{display:flex}
 .seg{display:flex;padding:4px;gap:2px;margin-bottom:14px;border-radius:16px}
 .seg button{flex:1;border:0;background:none;color:var(--mu);font:600 14px "Hind Siliguri",sans-serif;padding:9px 2px;border-radius:12px;cursor:pointer;transition:.2s}
 .seg button.on{background:var(--glass2);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -66,8 +73,9 @@ input:focus,textarea:focus{border-color:var(--blue)}
 <body>
 <div class="wrap">
   <header>
-    <svg class="logo" viewBox="0 0 48 48" aria-label="লোগো"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d36a"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#g)"/><path d="M12 25h6l3-7 5 13 3-6h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 10c-5 0-9 3-9 8 5 0 9-3 9-8z" fill="#fff" opacity=".9"/></svg>
+    <img class="logo" src="./icons/lifeline.svg" alt="Lifeline">
     <div class="grow"><h1>Lifeline</h1><div class="sub" id="today"></div></div>
+    <button class="ib install" id="install" type="button">ইনস্টল</button>
     <button class="ib" id="csv">⬇ CSV</button>
   </header>
   <div class="seg glass" id="seg"></div>
@@ -167,6 +175,22 @@ document.addEventListener("click",function(e){
 });
 load();render();
 })();
+if("serviceWorker" in navigator && location.protocol !== "file:"){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(error){console.error("Service worker registration failed:",error)})});
+}
+var installPrompt;
+window.addEventListener("beforeinstallprompt",function(event){
+  event.preventDefault();
+  installPrompt=event;
+  document.getElementById("install").classList.add("show");
+});
+document.getElementById("install").addEventListener("click",async function(){
+  if(!installPrompt)return;
+  await installPrompt.prompt();
+  installPrompt=null;
+  this.classList.remove("show");
+});
+window.addEventListener("appinstalled",function(){document.getElementById("install").classList.remove("show")});
 </script>
 </body>
 </html>
